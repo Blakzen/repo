@@ -1,0 +1,35 @@
+# dl.blakzen.com. Railpack lo usa en lugar de su Caddyfile de serie (la misma base, más /arch).
+{
+	admin off
+	persist_config off
+	auto_https off
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+:{$PORT:80} {
+	handle /health {
+		respond 200
+	}
+
+	# Arch Linux en la fecha que Blakzen ha probado: los sistemas instalados sacan de aquí el índice
+	# de core, extra y multilib (y los paquetes que ya no estén en los espejos normales). Solo se
+	# cambia con tools/aprobar-arch.sh, del repositorio del sistema.
+	handle /arch/fecha {
+		respond "2026/12/10
+"
+	}
+	handle_path /arch/* {
+		redir https://archive.archlinux.org/repos/2026/12/10{uri} 302
+	}
+
+	handle {
+		header -Server
+		root * /app
+		file_server {
+			hide .git
+		}
+		encode gzip zstd
+	}
+}

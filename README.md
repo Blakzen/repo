@@ -28,3 +28,7 @@ Luego se copia `publicar/repo/` y `publicar/blakzen.asc` aquí (sin enlaces simb
 ## Licencia
 
 Cada paquete lleva la suya; los propios de Blakzen son GPL-3.0.
+
+## Arch en la fecha probada
+
+`Caddyfile` redirige `https://dl.blakzen.com/arch/…` a la copia de Arch Linux de la fecha que Blakzen ha probado (`archive.archlinux.org/repos/AAAA/MM/DD/…`), y `/arch/fecha` dice cuál es. De ahí sacan los sistemas instalados el índice de core, extra y multilib; los paquetes, primero de los espejos normales. La fecha solo se cambia con `tools/aprobar-arch.sh` del repositorio del sistema.
