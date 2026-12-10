@@ -1,0 +1,30 @@
+# Repositorio de paquetes de Blakzen OS
+
+Lo que se sirve en `https://dl.blakzen.com`: el repositorio `[blakzen]` de pacman, con los paquetes propios de Blakzen OS firmados.
+
+```
+repo/x86_64/blakzen.db           base del repositorio (y su .sig)
+repo/x86_64/*.pkg.tar.zst        paquetes (y sus .sig)
+blakzen.asc                      clave pública de firma
+```
+
+Clave: `Blakzen OS <signing@blakzen.com>`, huella `A88A29C3F72B3BAABC7FE62602567C3FCEA3D2AD`.
+
+## Usarlo
+
+Los sistemas instalados lo tienen ya: el paquete `blakzen-keyring` trae la clave y el servidor, y `bzn-repositorio` añade `[blakzen]` a `/etc/pacman.conf` con `SigLevel = Required`.
+
+## Publicar
+
+No se edita a mano. Desde el [repositorio del sistema](https://github.com/Blakzen/blakzen):
+
+```bash
+./build.sh                 # paquetes e ISO
+tools/publicar.sh          # firma todo en publicar/
+```
+
+Luego se copia `publicar/repo/` y `publicar/blakzen.asc` aquí (sin enlaces simbólicos: `cp -L`) y se hace commit. El servidor publica este repositorio tal cual. La ISO no va aquí: va en las [releases](https://github.com/Blakzen/blakzen/releases).
+
+## Licencia
+
+Cada paquete lleva la suya; los propios de Blakzen son GPL-3.0.
