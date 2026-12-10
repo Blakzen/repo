@@ -1,0 +1,2 @@
+# Railpack (despliegue de SB): sitio estático, se sirve la raíz tal cual
+root: .

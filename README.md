@@ -23,7 +23,7 @@ No se edita a mano. Desde el [repositorio del sistema](https://github.com/Blakze
 tools/publicar.sh          # firma todo en publicar/
 ```
 
-Luego se copia `publicar/repo/` y `publicar/blakzen.asc` aquí (sin enlaces simbólicos: `cp -L`) y se hace commit. El servidor publica este repositorio tal cual. La ISO no va aquí: va en las [releases](https://github.com/Blakzen/blakzen/releases).
+Luego se copia `publicar/repo/` y `publicar/blakzen.asc` aquí (sin enlaces simbólicos: `cp -L`) y se hace commit. El servidor lo publica tal cual: `Staticfile` hace que Railpack lo sirva como sitio estático desde la raíz, e `index.html` es la portada de dl.blakzen.com. La ISO no va aquí: va en las [releases](https://github.com/Blakzen/blakzen/releases).
 
 ## Licencia
 
