@@ -17,11 +17,11 @@
 	# de core, extra y multilib (y los paquetes que ya no estén en los espejos normales). Solo se
 	# cambia con tools/aprobar-arch.sh, del repositorio del sistema.
 	handle /arch/fecha {
-		respond "2026/12/10
+		respond "2026/12/27
 "
 	}
 	handle_path /arch/* {
-		redir https://archive.archlinux.org/repos/2026/12/10{uri} 302
+		redir https://archive.archlinux.org/repos/2026/12/27{uri} 302
 	}
 
 	handle {
